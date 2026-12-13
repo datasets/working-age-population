@@ -1,0 +1,339 @@
+{
+  "name": "working-age-population",
+  "title": "Working-Age Population (15-64) by Country, 1950-2100",
+  "description": "Three quarters of the net growth in the world's working-age population between 2023 and 2050 will be in Sub-Saharan Africa, on UN projections: 640 million of 860 million extra people aged 15 to 64. Mexico's working-age population grew about 3% a year in the 1970s and 1980s and is heading for no growth by 2050; China's peaked at 1 billion in 2015. Population aged under 15, 15-64 and 65 and over, with growth rates and the dependency ratio, for 237 countries and areas and world, regional and income-group totals, every year from 1950 (UN estimates to 2023, medium-variant projections to 2100). Source: UN World Population Prospects 2024.",
+  "status": "structured",
+  "version": "2026.12.0",
+  "keywords": [
+    "working-age population",
+    "population 15-64",
+    "labour force growth",
+    "dependency ratio",
+    "ageing population",
+    "demographic dividend",
+    "population projections",
+    "UN World Population Prospects",
+    "Sub-Saharan Africa population",
+    "migration pressure"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-3.0",
+      "title": "Creative Commons Attribution 3.0 IGO (the IGO version of CC BY 3.0). United Nations: \"made available under a Creative Commons license CC BY 3.0 IGO\". Attribution: United Nations, Department of Economic and Social Affairs, Population Division (2024). World Population Prospects 2024, Online Edition.",
+      "path": "http://creativecommons.org/licenses/by/3.0/igo/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "United Nations, Department of Economic and Social Affairs, Population Division (2024). World Population Prospects 2024, Online Edition: Population by 5-year age groups, both sexes, medium variant (CSV)",
+      "path": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_PopulationByAge5GroupSex_Medium.csv.gz"
+    },
+    {
+      "title": "UN World Population Prospects 2024, downloads",
+      "path": "https://population.un.org/wpp/downloads"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-13"
+  },
+  "resources": [
+    {
+      "path": "data/working-age.csv",
+      "name": "working-age",
+      "title": "Population by broad age group, working-age growth and dependency ratio, by location and year, 1950-2100",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "location",
+          "location_type",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "location",
+            "type": "string",
+            "description": "Country, area or aggregate, as the UN names it. Some names repeat across types, so rows are keyed by location, location_type and year."
+          },
+          {
+            "name": "iso3",
+            "type": "string",
+            "description": "ISO 3166-1 alpha-3 code for countries and areas; empty for aggregates."
+          },
+          {
+            "name": "location_type",
+            "type": "string",
+            "description": "country (country or area), world, sdg_region (the UN's SDG regions, e.g. Sub-Saharan Africa), region (UN geographic groups such as Africa or the Americas), subregion, income_group (World Bank income groups) or development_group. Aggregate groups overlap, including within a type (the Americas contains Northern America and Latin America): do not sum aggregate rows; use location_type = country for country totals.",
+            "constraints": {
+              "enum": [
+                "world",
+                "sdg_region",
+                "region",
+                "subregion",
+                "income_group",
+                "development_group",
+                "country"
+              ]
+            }
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year (population on 1 July)."
+          },
+          {
+            "name": "period",
+            "type": "string",
+            "description": "estimate (1950-2023) or projection (2024-2100, UN medium variant).",
+            "constraints": {
+              "enum": [
+                "estimate",
+                "projection"
+              ]
+            }
+          },
+          {
+            "name": "population",
+            "type": "integer",
+            "description": "Total population, persons."
+          },
+          {
+            "name": "working_age",
+            "type": "integer",
+            "description": "Population aged 15 to 64, persons."
+          },
+          {
+            "name": "under_15",
+            "type": "integer",
+            "description": "Population aged under 15, persons."
+          },
+          {
+            "name": "aged_65_plus",
+            "type": "integer",
+            "description": "Population aged 65 and over, persons."
+          },
+          {
+            "name": "working_age_share_pct",
+            "type": "number",
+            "description": "Population aged 15 to 64 as a percentage of the total."
+          },
+          {
+            "name": "working_age_change_pct",
+            "type": "number",
+            "description": "Change in the population aged 15 to 64 from the previous year, percent."
+          },
+          {
+            "name": "working_age_change_10y_pct",
+            "type": "number",
+            "description": "Trailing ten-year compound annual growth of the population aged 15 to 64, percent a year: 100 × ((this year / ten years earlier)^(1/10) − 1)."
+          },
+          {
+            "name": "dependency_ratio",
+            "type": "number",
+            "description": "People aged under 15 or 65 and over per 100 people aged 15 to 64."
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/working-age-growth-selected.csv",
+      "name": "working-age-growth-selected",
+      "title": "Working-age population growth (ten-year average, % a year): Mexico, Sub-Saharan Africa, China and the world, 1960-2100",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year (the average is over the ten years to this year)."
+          },
+          {
+            "name": "mexico",
+            "type": "number",
+            "description": "Average yearly change in the population aged 15 to 64 in Mexico over the previous ten years, percent."
+          },
+          {
+            "name": "sub_saharan_africa",
+            "type": "number",
+            "description": "Average yearly change in the population aged 15 to 64 in Sub-Saharan Africa over the previous ten years, percent."
+          },
+          {
+            "name": "china",
+            "type": "number",
+            "description": "Average yearly change in the population aged 15 to 64 in China over the previous ten years, percent."
+          },
+          {
+            "name": "world",
+            "type": "number",
+            "description": "Average yearly change in the population aged 15 to 64 in World over the previous ten years, percent."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "growth",
+      "title": "Mexico's working-age population grew 3% a year in the 1970s and 1980s; Sub-Saharan Africa's grew 3% a year in the decade to 2023",
+      "resourceName": "working-age-growth-selected",
+      "specType": "plot",
+      "spec": {
+        "height": 380,
+        "marginLeft": 44,
+        "marginRight": 130,
+        "x": {
+          "tickFormat": "d",
+          "label": null
+        },
+        "y": {
+          "grid": true,
+          "label": "Population aged 15-64, trailing 10-year growth, % a year"
+        },
+        "marks": [
+          {
+            "type": "ruleY",
+            "staticData": [
+              {
+                "v": 0
+              }
+            ],
+            "y": "v",
+            "stroke": "#9ca3af"
+          },
+          {
+            "type": "ruleX",
+            "staticData": [
+              {
+                "year": 2023.5
+              }
+            ],
+            "x": "year",
+            "stroke": "#d1d5db",
+            "strokeDasharray": "4,3"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2024,
+                "v": 3.6,
+                "t": "UN projection →"
+              }
+            ],
+            "x": "year",
+            "y": "v",
+            "text": "t",
+            "textAnchor": "start",
+            "fontSize": 10,
+            "fill": "#6b7280"
+          },
+          {
+            "type": "line",
+            "x": "year",
+            "y": "mexico",
+            "stroke": "#047857",
+            "strokeWidth": 2.2
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2100,
+                "v": -0.76,
+                "t": "Mexico"
+              }
+            ],
+            "x": "year",
+            "y": "v",
+            "text": "t",
+            "dx": 6,
+            "dy": 0,
+            "textAnchor": "start",
+            "fontSize": 11,
+            "fill": "#047857"
+          },
+          {
+            "type": "line",
+            "x": "year",
+            "y": "sub_saharan_africa",
+            "stroke": "#b45309",
+            "strokeWidth": 2.2
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2100,
+                "v": 0.4,
+                "t": "Sub-Saharan Africa"
+              }
+            ],
+            "x": "year",
+            "y": "v",
+            "text": "t",
+            "dx": 6,
+            "dy": -6,
+            "textAnchor": "start",
+            "fontSize": 11,
+            "fill": "#b45309"
+          },
+          {
+            "type": "line",
+            "x": "year",
+            "y": "china",
+            "stroke": "#b91c1c",
+            "strokeWidth": 2.2
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2100,
+                "v": -1.19,
+                "t": "China"
+              }
+            ],
+            "x": "year",
+            "y": "v",
+            "text": "t",
+            "dx": 6,
+            "dy": 0,
+            "textAnchor": "start",
+            "fontSize": 11,
+            "fill": "#b91c1c"
+          },
+          {
+            "type": "line",
+            "x": "year",
+            "y": "world",
+            "stroke": "#111827",
+            "strokeWidth": 1.6
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2100,
+                "v": -0.13,
+                "t": "World"
+              }
+            ],
+            "x": "year",
+            "y": "v",
+            "text": "t",
+            "dx": 6,
+            "dy": 6,
+            "textAnchor": "start",
+            "fontSize": 11,
+            "fill": "#111827"
+          }
+        ]
+      }
+    }
+  ]
+}

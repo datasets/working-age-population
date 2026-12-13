@@ -185,7 +185,6 @@
       "spec": {
         "height": 380,
         "marginLeft": 44,
-        "marginRight": 150,
         "x": {
           "tickFormat": "d",
           "label": null
@@ -251,9 +250,9 @@
             "x": "year",
             "y": "v",
             "text": "t",
-            "dx": 6,
-            "dy": 0,
-            "textAnchor": "start",
+            "dx": 0,
+            "dy": -8,
+            "textAnchor": "end",
             "fontSize": 11,
             "fill": "#047857"
           },
@@ -276,9 +275,9 @@
             "x": "year",
             "y": "v",
             "text": "t",
-            "dx": 6,
-            "dy": -6,
-            "textAnchor": "start",
+            "dx": 0,
+            "dy": 16,
+            "textAnchor": "end",
             "fontSize": 11,
             "fill": "#b45309"
           },
@@ -301,9 +300,9 @@
             "x": "year",
             "y": "v",
             "text": "t",
-            "dx": 6,
-            "dy": 0,
-            "textAnchor": "start",
+            "dx": 0,
+            "dy": 16,
+            "textAnchor": "end",
             "fontSize": 11,
             "fill": "#b91c1c"
           },
@@ -326,9 +325,9 @@
             "x": "year",
             "y": "v",
             "text": "t",
-            "dx": 6,
-            "dy": 6,
-            "textAnchor": "start",
+            "dx": 0,
+            "dy": 16,
+            "textAnchor": "end",
             "fontSize": 11,
             "fill": "#111827"
           }

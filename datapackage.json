@@ -185,7 +185,7 @@
       "spec": {
         "height": 380,
         "marginLeft": 44,
-        "marginRight": 130,
+        "marginRight": 150,
         "x": {
           "tickFormat": "d",
           "label": null

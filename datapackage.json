@@ -243,7 +243,7 @@
             "staticData": [
               {
                 "year": 2100,
-                "v": -0.76,
+                "v": -1.0,
                 "t": "Mexico"
               }
             ],
@@ -251,7 +251,7 @@
             "y": "v",
             "text": "t",
             "dx": 0,
-            "dy": -8,
+            "dy": 0,
             "textAnchor": "end",
             "fontSize": 11,
             "fill": "#047857"
@@ -268,7 +268,7 @@
             "staticData": [
               {
                 "year": 2100,
-                "v": 0.4,
+                "v": 0.12,
                 "t": "Sub-Saharan Africa"
               }
             ],
@@ -276,7 +276,7 @@
             "y": "v",
             "text": "t",
             "dx": 0,
-            "dy": 16,
+            "dy": 0,
             "textAnchor": "end",
             "fontSize": 11,
             "fill": "#b45309"
@@ -318,7 +318,7 @@
             "staticData": [
               {
                 "year": 2100,
-                "v": -0.13,
+                "v": -0.42,
                 "t": "World"
               }
             ],
@@ -326,7 +326,7 @@
             "y": "v",
             "text": "t",
             "dx": 0,
-            "dy": 16,
+            "dy": 0,
             "textAnchor": "end",
             "fontSize": 11,
             "fill": "#111827"
